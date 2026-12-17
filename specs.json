@@ -1,0 +1,93 @@
+{
+ "read_on": "2026-12-17",
+ "sources": {
+  "yt_enc": "https://support.google.com/youtube/answer/1722171 (YouTube Help: recommended upload encoding settings)",
+  "tt_api": "https://developers.tiktok.com/doc/content-posting-api-media-requirements (TikTok Content Posting API: media requirements)",
+  "tt_ads": "https://ads.tiktok.com/help/article/video-ads-specifications (TikTok Ads: video ad specifications)",
+  "ig_api": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media (Instagram Graph API: reel specifications)",
+  "ig_help": "https://help.instagram.com/1038071743007909 (Instagram Help: reel size and aspect ratios)",
+  "ig_fb_reels": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing (Reels Publishing API)",
+  "x_help": "https://help.twitter.com/en/using-twitter/twitter-videos (X Help: share and watch videos)",
+  "x_prem": "https://help.twitter.com/en/using-twitter/blue-longer-videos (X Help: longer videos for Premium)",
+  "x_api": "https://developer.x.com/en/docs/x-api/v1/media/upload-media/uploading-media/media-best-practices (X API: media best practices)",
+  "x_studio": "https://help.x.com/en/using-x/media-studio-faqs (X Media Studio FAQ)",
+  "loud_community": "community measurement, not published by the platform (mastering-tool and engineering sites, 2026)"
+ },
+ "platforms": [
+  {
+   "id": "youtube",
+   "name": "YouTube (long-form and Shorts)",
+   "container": {"v": "MP4, no edit lists, moov atom at the front (faststart)", "src": "yt_enc", "official": true},
+   "vcodec": {"v": "H.264 High profile, progressive, closed GOP of half the frame rate, 2 B-frames, CABAC, VBR, 4:2:0", "src": "yt_enc", "official": true},
+   "acodec": {"v": "AAC-LC or Opus, 48 kHz", "src": "yt_enc", "official": true},
+   "audio_kbps": {"v": "128 mono, 384 stereo, 512 for 5.1", "src": "yt_enc", "official": true},
+   "fps": {"v": "upload at the rate it was shot: 24, 25, 30, 48, 50, 60; deinterlace first", "src": "yt_enc", "official": true},
+   "aspect": {"v": "16:9 on desktop; vertical and square are accepted, the player resizes. Shorts are 9:16 and at most 3 minutes.", "src": "yt_enc", "official": true},
+   "bitrate_sdr": {"360p": [1, 1.5], "480p": [2.5, 4], "720p": [5, 7.5], "1080p": [8, 12], "1440p": [16, 24], "2160p": [40, 68], "4320p": [120, 240],
+                   "note": "[at 24-30 fps, at 48-60 fps] in Mbps; 2160p is 35-45 / 53-68 and 4320p 80-160 / 120-240, averaged here",
+                   "src": "yt_enc", "official": true},
+   "bitrate_hdr": {"720p": [6.5, 9.5], "1080p": [10, 15], "1440p": [20, 30], "2160p": [50, 75],
+                   "note": "HDR is not supported below 720p", "src": "yt_enc", "official": true},
+   "filesize_gb": {"v": 256, "src": "yt_enc", "official": true},
+   "duration_min": {"v": "15 minutes unverified, 12 hours once the account is verified; Shorts 3 minutes", "src": "yt_enc", "official": true},
+   "loudness": {"lufs": -14, "tp": -1, "src": "loud_community", "official": false,
+                "note": "YouTube only turns loud uploads down, it never lifts a quiet one."}
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "container": {"v": "MP4 (recommended), WebM or MOV", "src": "tt_api", "official": true},
+   "vcodec": {"v": "H.264 (recommended), H.265, VP8 or VP9", "src": "tt_api", "official": true},
+   "acodec": {"v": "AAC", "src": "tt_ads", "official": true},
+   "audio_kbps": {"v": "128 or above", "src": "tt_ads", "official": false, "note": "taken from the ads spec, not from the upload spec"},
+   "fps": {"v": "23 to 60", "src": "tt_api", "official": true},
+   "frame_px": {"v": "360 to 4096 on both sides", "src": "tt_api", "official": true},
+   "aspect": {"v": "9:16 at 1080x1920 for full screen; 16:9 and 1:1 are accepted", "src": "tt_ads", "official": true},
+   "bitrate_mbps": {"v": [2.5, 8], "src": "tt_ads", "official": false,
+                    "note": "the ads spec only states a floor (516 kbps, 2500 kbps for TopView). 1080x1920 at 8 Mbps is what survives re-encoding."},
+   "filesize_gb": {"v": 4, "src": "tt_api", "official": true,
+                   "note": "that is the API limit. A widely repeated 287.6 MB in-app limit appears only in creator videos and contradicts the official figure."},
+   "duration_s": {"v": [3, 600], "src": "tt_api", "official": true, "note": "every creator has 3 minutes; 5 and 10 minutes are gated"},
+   "loudness": {"lufs": -14, "tp": -1, "src": "loud_community", "official": false}
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram Reels",
+   "container": {"v": "MP4 or MOV, no edit lists, moov atom at the front", "src": "ig_api", "official": true},
+   "vcodec": {"v": "H.264 or HEVC, progressive, closed GOP, 4:2:0", "src": "ig_api", "official": true},
+   "acodec": {"v": "AAC, 48 kHz max, mono or stereo", "src": "ig_api", "official": true},
+   "audio_kbps": {"v": "128", "src": "ig_api", "official": true},
+   "fps": {"v": "23 to 60", "src": "ig_api", "official": true},
+   "aspect": {"v": "9:16 recommended; the API accepts 0.01:1 to 10:1, the Help Centre states 1.91:1 to 9:16", "src": "ig_api", "official": true},
+   "bitrate_mbps": {"v": [8, 25], "src": "ig_api", "official": true, "note": "VBR, 25 Mbps is the ceiling"},
+   "filesize_mb": {"v": 300, "src": "ig_api", "official": true},
+   "duration_s": {"v": [3, 900], "src": "ig_api", "official": true},
+   "loudness": {"lufs": -14, "tp": -1, "src": "loud_community", "official": false},
+   "conflicts": [
+    "Width: the Graph API says at most 1920 horizontal pixels, while the Edits blog on creators.instagram.com tells creators to export at 2K or 4K. For a 9:16 reel the API reading is 1080x1920, which is inside both.",
+    "Frame rate: the Help Centre says at least 30 fps, the Graph API says 23 to 60. 30 or 60 satisfies both.",
+    "The Facebook-side Reels Publishing API is stricter again: 3 to 90 seconds, 24 to 60 fps, GOP 2 to 5 s. It governs Pages, not an Instagram reel."
+   ]
+  },
+  {
+   "id": "x",
+   "name": "X (Twitter)",
+   "container": {"v": "MP4 or MOV", "src": "x_studio", "official": true},
+   "vcodec": {"v": "H.264 High profile, 4:2:0, square pixels", "src": "x_api", "official": true},
+   "acodec": {"v": "AAC-LC, mono or stereo", "src": "x_api", "official": true},
+   "audio_kbps": {"v": "128", "src": "x_api", "official": true},
+   "fps": {"v": "60 or less through the API, 40 or less on web upload; 30 or 60 recommended", "src": "x_api", "official": true},
+   "aspect": {"v": "16:9 or 1:1 recommended; web accepts 1:2.39 to 2.39:1, the API 1:3 to 3:1", "src": "x_api", "official": true},
+   "frame_px": {"v": "1280x720 landscape, 720x1280 portrait, 720x720 square; web caps at 1920x1200", "src": "x_api", "official": true},
+   "bitrate_mbps": {"v": [5, 8], "src": "x_studio", "official": true, "note": "25 Mbps is the hard ceiling on web"},
+   "filesize_mb": {"v": 512, "src": "x_help", "official": true, "note": "16 GB for Premium subscribers"},
+   "duration_s": {"v": [0.5, 140], "src": "x_help", "official": true,
+                  "note": "Premium: under 4 hours at 1080p on web and iOS, 720p above 2 hours, 10 minutes on Android"},
+   "loudness": {"lufs": -14, "tp": -1, "src": "loud_community", "official": false},
+   "conflicts": [
+    "Media Studio states 8 GB and 3 hours while the Help Centre states 16 GB and 4 hours for Premium. Media Studio is the tighter path.",
+    "Frame rate: 40 fps on web upload against 60 through the API. Stay at 30 or 60 only if you upload through the API; 30 is safe everywhere."
+   ]
+  }
+ ]
+}
