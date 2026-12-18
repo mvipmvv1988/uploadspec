@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dist/video-platform-specs.zip for a marketplace.
+"""Build dist/uploadspec.zip for a marketplace.
 
 A packaged script is written to a temp file and run on its own, so it cannot
 read a sibling specs.json. This inlines the index into pick.py and rewrites the
@@ -45,14 +45,14 @@ def build():
         "1. The index inside `pick.py` carries each number with the exact page it was\n   read from, and a flag saying")
 
     DIST.mkdir(exist_ok=True)
-    out = DIST / "video-platform-specs.zip"
+    out = DIST / "uploadspec.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("video-platform-specs/SKILL.md", doc)
-        z.writestr("video-platform-specs/pick.py", src)
+        z.writestr("uploadspec/SKILL.md", doc)
+        z.writestr("uploadspec/pick.py", src)
     print(f"{out}  ({out.stat().st_size // 1024 or 1} KB)")
     for name in ("SKILL.md", "pick.py"):
         assert "specs.json" not in zipfile.ZipFile(out).read(
-            f"video-platform-specs/{name}").decode("utf-8").replace(
+            f"uploadspec/{name}").decode("utf-8").replace(
             '"specs.json"', ""), name
 
 

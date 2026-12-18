@@ -1,4 +1,4 @@
-# Platform video specs
+# uploadspec
 
 The real upload specs for YouTube, TikTok, Instagram Reels and X — every number carrying the page it
 was read from, plus a checker that measures an actual file instead of trusting it.
@@ -19,7 +19,7 @@ So this does three things, none of which is recall:
 **As a Claude skill** — this repository is also an installable skill (`SKILL.md`):
 
 ```
-git clone https://github.com/mvipmvv1988/video-platform-specs ~/.claude/skills/video-platform-specs
+git clone https://github.com/mvipmvv1988/uploadspec ~/.claude/skills/uploadspec
 ```
 
 The agent then stops naming bitrates from memory, reports which numbers a platform actually published,

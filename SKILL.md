@@ -1,9 +1,9 @@
 ---
-name: video-platform-specs
+name: uploadspec
 description: The real upload specs for YouTube, TikTok, Instagram Reels and X, each number with the page it came from, plus a checker that measures an actual file with ffprobe and an ffmpeg line that lands inside the spec. Use this skill whenever a video is about to be exported, encoded, re-encoded, resized, trimmed or uploaded for a social platform, when choosing a bitrate, resolution, frame rate, codec or loudness target, when a file is rejected on upload, and when a video comes back from a platform looking washed out, soft, dark or out of sync. Most of these numbers are not guessable, several official pages contradict each other, and the loudness figure everybody repeats was never published by any platform.
 ---
 
-# Platform video specs, with their sources
+# uploadspec: platform video specs, with their sources
 
 An agent asked for "the right bitrate for Instagram" answers from memory. It
 names a number that sounds right, and nothing contradicts it until the video is
