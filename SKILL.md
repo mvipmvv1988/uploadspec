@@ -50,10 +50,15 @@ They do, and `pick.py` prints the conflicts rather than picking a winner:
   answer — not because one source won, but because one number satisfies both.
 - **Instagram frame rate.** Help Centre: at least 30 fps. Graph API: 23 to 60.
   30 or 60 satisfies both.
-- **X frame rate.** 40 fps on the web uploader, 60 through the API. 30 is safe
-  on every path.
+- **X duration.** The Help Centre caps the app at 140 seconds, 4 hours for
+  Premium. The API accepts 20 minutes, 6 hours for Premium. The app is the
+  tighter path unless the upload really goes through the API.
 - **X file size.** Media Studio says 8 GB and 3 hours; the Help Centre says
   16 GB and 4 hours for Premium. Media Studio is the tighter path.
+
+The 40 fps web-upload figure that older guides carry is no longer in X's docs,
+which now say 60 or less, 30 or 60 recommended. It was dropped rather than kept
+as a conflict: a conflict needs two live sources, and only one survives.
 
 A conflict is information. Hiding it behind a single confident number is how a
 file gets rejected at 2 a.m.

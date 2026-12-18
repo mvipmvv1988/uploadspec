@@ -10,7 +10,7 @@ was never published by a platform at all.
 
 So this does three things, none of which is recall:
 
-- **`specs.json`** — 4 platforms, 11 source pages, every number flagged `official` or `NOT official`.
+- **`specs.json`** — 4 platforms, 12 source pages, every number flagged `official` or `NOT official`.
 - **`pick.py --check`** — runs ffprobe on the real file and compares. No guessing.
 - **`pick.py --cmd`** — prints an ffmpeg line that was run end to end, and whose output passes `--check`.
 
@@ -52,7 +52,7 @@ rule.
 |---|---|---|
 | Instagram | Graph API caps a reel at 1920px wide; the Edits blog says export at 2K or 4K | 1080×1920 for 9:16 |
 | Instagram | Help Centre: ≥30 fps. Graph API: 23–60 | 30 or 60 |
-| X | 40 fps on the web uploader, 60 through the API | 30 |
+| X | Help Centre caps the app at 140 s (4 h Premium); the API accepts 20 min (6 h Premium) | the app limit, unless you post through the API |
 | X | Media Studio: 8 GB / 3 h. Help Centre: 16 GB / 4 h for Premium | the Media Studio figures |
 
 ## The colour bug that passes every other check
